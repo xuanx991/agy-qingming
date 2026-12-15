@@ -1,0 +1,9 @@
+{
+  "name": "agy-qingming",
+  "displayName": "清明上河图 · 虹桥烟雨",
+  "version": "1.0.0",
+  "description": "北宋工笔淡设色《清明上河图·虹桥烟雨》输入框动态挂件，轻量独立插件",
+  "suggestedPrompts": [
+    "清明上河图挂件如何开关动画？"
+  ]
+}
