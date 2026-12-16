@@ -28,3 +28,8 @@ git clone --depth 1 https://github.com/xuanx991/agy-qingming.git "$env:USERPROFI
    - macOS / Linux：`~/.gemini/config/plugins/`
    - Windows：`%USERPROFILE%\.gemini\config\plugins\`
 3. **完全退出并重启** Antigravity，在「自定义 / 插件」中确认 **清明上河图 · 虹桥烟雨** 已启用，返回对话主页即可看到效果。
+
+
+## 更新日志
+
+* **挂件胶囊自动注册/注销**：新增全局挂件注册表（`window.__AGY_WIDGET_REGISTRY__`）支持，插件挂载或卸载时会自动在输入栏切换胶囊中添加或移除「清明上河图」选项，无需手动维护列表。
