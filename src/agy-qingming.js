@@ -143,7 +143,7 @@
     const rect = box.getBoundingClientRect();
     const scale = Math.min(1.05, Math.max(0.65, (rect.width * 1.32) / 780));
     const left = rect.left + rect.width * 0.5 - 342;
-    const top = rect.top - 220 + 2;
+    const top = rect.top - 220 + 10;
     const nextTransform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0) scale(${scale.toFixed(4)})`;
     if (nextTransform !== lastTransform) {
       lastTransform = nextTransform;
