@@ -419,7 +419,7 @@
   window.addEventListener('storage', onModeChange);
   const reg = (window.__AGY_WIDGET_REGISTRY__ = window.__AGY_WIDGET_REGISTRY__ || []);
   if (!reg.some(item => item.id === 'qingming')) {
-    reg.push({ id: 'qingming', label: '清明上河图', order: 30 });
+    reg.push({ id: 'qingming', label: '虹桥烟雨', order: 30 });
     window.dispatchEvent(new CustomEvent('agy-widget-registry-change'));
   }
   window.addEventListener('resize', onResize, { passive: true });
