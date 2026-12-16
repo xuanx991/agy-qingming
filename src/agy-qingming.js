@@ -81,6 +81,19 @@
       }
       if (roundedContainer) box = roundedContainer;
       const rect = box.getBoundingClientRect();
+    const popups = document.querySelectorAll('[role="listbox"], [role="menu"], [role="dialog"], [data-radix-popper-content-wrapper], [data-floating-ui-portal]');
+    let popupBlocking = false;
+    for (let i = 0; i < popups.length; i++) {
+      const pRect = popups[i].getBoundingClientRect();
+      if (pRect.width > 40 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
+        popupBlocking = true;
+        break;
+      }
+    }
+    if (popupBlocking) {
+      host.classList.add('is-hidden');
+      return;
+    }
       if (rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
         const cx = Math.min(window.innerWidth - 1, Math.max(0, rect.left + rect.width * 0.5));
         const cy = Math.min(window.innerHeight - 1, Math.max(0, rect.top + rect.height * 0.5));
@@ -100,7 +113,7 @@
     document.getElementById(HOST_ID)?.remove();
     host = document.createElement('div');
     host.id = HOST_ID;
-    host.style.cssText = 'position:fixed;inset:0;z-index:25;pointer-events:none;';
+    host.style.cssText = 'position:fixed;inset:0;z-index:1;pointer-events:none;';
     shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = `<style>${WIDGET_CSS}</style><div class="qm-stage">${WIDGET_HTML}</div>`;
     shadow.querySelectorAll('[data-qm-asset]').forEach(el => {
@@ -141,6 +154,19 @@
       }
     }
     const rect = box.getBoundingClientRect();
+    const popups = document.querySelectorAll('[role="listbox"], [role="menu"], [role="dialog"], [data-radix-popper-content-wrapper], [data-floating-ui-portal]');
+    let popupBlocking = false;
+    for (let i = 0; i < popups.length; i++) {
+      const pRect = popups[i].getBoundingClientRect();
+      if (pRect.width > 40 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
+        popupBlocking = true;
+        break;
+      }
+    }
+    if (popupBlocking) {
+      host.classList.add('is-hidden');
+      return;
+    }
     const scale = Math.min(1.05, Math.max(0.65, (rect.width * 1.32) / 780));
     const left = rect.left + rect.width * 0.5 - 342;
     const top = rect.top - 220 + 10;
@@ -411,6 +437,7 @@
   const onInput = (e) => {
     if (lastBox && (lastBox.contains(e.target) || e.target?.closest?.('.surface-composer-card'))) {
       triggerActive();
+      setTimeout(syncLayout, 40);
     }
   };
   const onResize = () => syncLayout();
