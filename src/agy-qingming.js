@@ -417,6 +417,11 @@
 
   window.addEventListener('agy-input-widget-change', onModeChange);
   window.addEventListener('storage', onModeChange);
+  const reg = (window.__AGY_WIDGET_REGISTRY__ = window.__AGY_WIDGET_REGISTRY__ || []);
+  if (!reg.some(item => item.id === 'qingming')) {
+    reg.push({ id: 'qingming', label: '清明上河图', order: 30 });
+    window.dispatchEvent(new CustomEvent('agy-widget-registry-change'));
+  }
   window.addEventListener('resize', onResize, { passive: true });
   window.addEventListener('scroll', onResize, { passive: true, capture: true });
   document.addEventListener('input', onInput, true);
@@ -448,6 +453,14 @@
       mo.disconnect();
       window.removeEventListener('agy-input-widget-change', onModeChange);
       window.removeEventListener('storage', onModeChange);
+      const reg = window.__AGY_WIDGET_REGISTRY__;
+      if (Array.isArray(reg)) {
+        const idx = reg.findIndex(item => item.id === 'qingming');
+        if (idx !== -1) {
+          reg.splice(idx, 1);
+          window.dispatchEvent(new CustomEvent('agy-widget-registry-change'));
+        }
+      }
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onResize, true);
       document.removeEventListener('input', onInput, true);
