@@ -85,7 +85,7 @@
     let popupBlocking = false;
     for (let i = 0; i < popups.length; i++) {
       const pRect = popups[i].getBoundingClientRect();
-      if (pRect.width > 40 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
+      if (pRect.width > rect.width * 0.55 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
         popupBlocking = true;
         break;
       }
@@ -158,7 +158,7 @@
     let popupBlocking = false;
     for (let i = 0; i < popups.length; i++) {
       const pRect = popups[i].getBoundingClientRect();
-      if (pRect.width > 40 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
+      if (pRect.width > rect.width * 0.55 && pRect.height > 20 && pRect.bottom > rect.top - 260 && pRect.top < rect.bottom) {
         popupBlocking = true;
         break;
       }
