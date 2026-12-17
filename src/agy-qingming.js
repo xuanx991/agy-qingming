@@ -2,7 +2,7 @@
   const RUNTIME_KEY = '__agyQingmingRuntime';
   const MODE_KEY = 'agy_active_input_widget';
   const HOST_ID = 'agy-qingming-shadow-host';
-  const WIDGET_VERSION = '1.0.0';
+  const WIDGET_VERSION = '1.0.1';
   const GITHUB_REPO = 'xuanx991/agy-qingming';
   const DISMISS_KEY = 'agy_qingming_dismissed_version';
 

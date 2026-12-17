@@ -1,7 +1,7 @@
 {
   "name": "agy-qingming",
   "displayName": "虹桥烟雨",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "北宋工笔淡设色《虹桥烟雨》输入框动态挂件，轻量独立插件",
   "suggestedPrompts": [
     "虹桥烟雨挂件如何开关动画？"
