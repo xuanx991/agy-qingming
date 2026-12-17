@@ -170,6 +170,10 @@
     const scale = Math.min(1.05, Math.max(0.65, (rect.width * 1.32) / 780));
     const left = rect.left + rect.width * 0.5 - 342;
     const top = rect.top - 220 + 10;
+    const clipRight = Math.max(0, Math.round(window.innerWidth - rect.right));
+    const clipBottom = Math.max(0, Math.round(window.innerHeight - rect.top - 12));
+    const clipLeft = Math.max(0, Math.round(rect.left));
+    host.style.clipPath = `inset(0px ${clipRight}px ${clipBottom}px ${clipLeft}px)`;
     const nextTransform = `translate3d(${Math.round(left)}px, ${Math.round(top)}px, 0) scale(${scale.toFixed(4)})`;
     if (nextTransform !== lastTransform) {
       lastTransform = nextTransform;
@@ -213,7 +217,7 @@
     }));
 
     const fireflies = Array.from({ length: 12 }, () => ({
-      x: 70 + Math.random() * 640,
+      x: 110 + Math.random() * 520,
       y: 25 + Math.random() * 160,
       r: 1.0 + Math.random() * 1.3,
       phase: Math.random() * Math.PI * 2,
@@ -261,8 +265,8 @@
           p.x += (p.vx + Math.sin(p.wobblePhase) * 0.16) * speedMul;
           p.y += p.vy * speedMul;
           p.angle += p.spin * speedMul;
-          if (p.y > H + 10 || p.x < 30) {
-            p.x = 160 + Math.random() * 580;
+          if (p.y > H + 10 || p.x < 110) {
+            p.x = 140 + Math.random() * 480;
             p.y = -6 - Math.random() * 20;
           }
           ctx.save();
@@ -285,8 +289,8 @@
           f.phase += f.speed * speedMul;
           f.x += f.driftX * speedMul;
           f.y += f.driftY * speedMul;
-          if (f.x < 40) f.x = 740;
-          if (f.x > 740) f.x = 40;
+          if (f.x < 110) f.x = 630;
+          if (f.x > 630) f.x = 110;
           if (f.y < 15) f.y = 185;
           if (f.y > 185) f.y = 15;
           const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(f.phase));
