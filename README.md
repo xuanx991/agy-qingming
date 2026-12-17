@@ -38,6 +38,7 @@ git clone --depth 1 https://github.com/xuanx991/agy-qingming.git "$env:USERPROFI
 
 ### Changelog
 
+* **Persistent Widget Selection**: Added local preference persistence (`~/.gemini/config/agy-widget-active.json`) so restarting Antigravity always stays on your last selected widget instead of resetting.
 * **Smart Popup Avoidance**: Optimized stacking order so the widget automatically fades out when wide `/` or `@` menus appear, while keeping animations running for compact menus like `+`.
 * Renamed widget display name to **虹桥烟雨**.
 * **Auto Widget Capsule Registration**: Added `window.__AGY_WIDGET_REGISTRY__` support to automatically register/unregister the widget in the input bar switcher capsule.
@@ -78,6 +79,7 @@ git clone --depth 1 https://github.com/xuanx991/agy-qingming.git "$env:USERPROFI
 
 ### 更新日志
 
+* **新增重启记忆上次挂件**：新增本地持久化记忆（`~/.gemini/config/agy-widget-active.json`），多挂件共存时退出重启 Antigravity 稳稳停留在上次选中的挂件，不再重置。
 * **修复提示横幅遮挡与闪烁竖线**：新增输入框同级独立提示横幅（如 `Invalid Media` 警告条）精准避让（不误伤正常对话滚动视图）；改用 CSS `mask-image` 渐变修复水波层边缘偶发 1px 黑色竖线闪烁问题。
 * **二级弹窗智能避让**：优化层叠顺序，输入 `/` 或 `@` 弹出宽幅菜单时挂件自动淡出让位不遮挡；点击 `+` 号等小菜单时动画保持正常播放。
 * 修改名字为虹桥烟雨
