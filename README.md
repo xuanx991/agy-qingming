@@ -14,7 +14,7 @@ A lightweight, standalone Antigravity chat-input widget inspired by Northern Son
 > **Important Notes**
 > - **Do NOT** drag the plugin folder into the Antigravity chat box and ask the AI to install it (Antigravity blocks AI from configuring local plugins for security reasons).
 > - Place the **entire repository folder** (must include root `plugin.json` and `src/`, not just `sidecars/`) into your Antigravity plugins directory, then restart Antigravity.
-> - Compatible with **Antigravity v2.40.0+** and earlier versions; works seamlessly alongside **AGY Beautify**.
+> - Compatible with **Antigravity v2.40.0+** and earlier versions (**v2.43.0+** natively enables the debug port—no manual `--remote-debugging-port=9222` needed); works seamlessly alongside **AGY Beautify**.
 
 #### Option 1: Git Clone (Recommended)
 
@@ -55,7 +55,7 @@ git clone --depth 1 https://github.com/xuanx991/agy-qingming.git "$env:USERPROFI
 > **安装避坑提示**
 > - **不要**把插件文件夹拖进聊天框让 Antigravity AI 帮你安装（AI 会按安全策略拒绝配置本地插件）。
 > - 请将**完整仓库目录**（必须包含根目录的 `plugin.json` 和 `src/`，不要只拷贝 `sidecars` 子目录）放到插件目录后重启 Antigravity。
-> - 已兼容 **Antigravity v2.40.0+** 及旧版；支持搭配 **AGY Beautify** 使用。
+> - 已兼容 **Antigravity v2.40.0+** 及旧版（**v2.43.0+ 已原生自带调试端口，无需手动配置 `--remote-debugging-port=9222`**）；支持搭配 **AGY Beautify** 使用。
 
 #### 方式一：终端一键克隆（推荐）
 
